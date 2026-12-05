@@ -1,7 +1,6 @@
 -- plugins
 vim.pack.add({
     { src = 'https://github.com/nvim-mini/mini.nvim' },
-    { src = 'https://github.com/rachartier/tiny-inline-diagnostic.nvim' },
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter',       version = 'main' },
     { src = 'https://github.com/stevearc/oil.nvim.git' },
     { src = 'https://github.com/rebelot/kanagawa.nvim' },
@@ -177,10 +176,12 @@ vim.api.nvim_create_autocmd("FileType", {
         "typescript",
         "java",
     },
-    callback = function()
-        vim.treesitter.start()
-    end,
+	callback = function()
+		vim.treesitter.start()
+	end,
 })
 
--- lsp
-require "tiny-inline-diagnostic".setup {}
+-- automatic focus reload
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+	command = "if mode() != 'c' | checktime | endif",
+})

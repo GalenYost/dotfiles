@@ -3,8 +3,9 @@ vim.opt.clipboard = "unnamedplus"
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "no"
-vim.o.expandtab = true
+vim.o.expandtab = false
 vim.o.tabstop = 4
+vim.o.softtabstop = 4
 vim.o.shiftwidth = 4
 vim.o.cursorline = true
 vim.o.scrolloff = 10
@@ -23,3 +24,11 @@ vim.go.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-blinkon500
 
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
+vim.o.autoread = true
+
+vim.filetype.add({
+    extension = {
+        axaml = 'xml',
+        fasm = 'asm',
+    },
+})
